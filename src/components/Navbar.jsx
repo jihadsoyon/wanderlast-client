@@ -16,7 +16,7 @@ const Navbar = () => {
                     <Link href={'/booking'}>My Bookings</Link>
                 </li>
                 <li>
-                    <Link href={'/admin'}>Admin</Link>
+                    <Link href={'/add-destination'}>Add Destination</Link>
                 </li>
             </ul>
 
