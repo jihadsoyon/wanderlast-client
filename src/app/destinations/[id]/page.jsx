@@ -3,6 +3,9 @@ import Link from 'next/link';
 import { FaStar, FaRegCalendarAlt, FaCheck, FaArrowLeft } from 'react-icons/fa';
 import { IoLocationOutline } from 'react-icons/io5';
 import BookingCard from '@/components/ui/BookingCard';
+import { EditModal } from '@/components/ui/EditModal';
+import { DeleteDialogue } from '@/components/ui/DeleteDialogue';
+import { ImBin } from 'react-icons/im';
 
 const defaultHighlights = [
     'Luxury beachfront accommodation',
@@ -41,13 +44,17 @@ const DestinationDetailsPage = async ({ params }) => {
             <div className="pointer-events-none absolute top-1/3 -right-40 h-96 w-96 rounded-full bg-sky-400/20 blur-3xl animate-pulse" />
 
             {/* Back link */}
-            <div className="relative max-w-6xl mx-auto px-4 pt-8">
-                <Link
+            <div className="relative max-w-6xl mx-auto px-4 pt-8 flex justify-between">
+<span>                <Link
                     href="/destinations"
                     className="inline-flex items-center gap-2 font-semibold text-gray-600 transition hover:gap-4 hover:text-[#15A1BF]"
                 >
                     <FaArrowLeft /> Back to Destinations
-                </Link>
+                </Link></span>
+                <div className='flex  items-center gap-2'>
+                    <span><EditModal destination={destination}/></span>
+                    <span><DeleteDialogue destination={destination} /></span>
+                </div>
             </div>
 
             {/* HERO */}
