@@ -5,6 +5,8 @@ import { IoLocationOutline } from 'react-icons/io5';
 import BookingCard from '@/components/ui/BookingCard';
 import { EditModal } from '@/components/ui/EditModal';
 import { DeleteDialogue } from '@/components/ui/DeleteDialogue';
+import { auth } from '@/app/lib/auth';
+import { headers } from 'next/headers';
 
 const defaultHighlights = [
     'Luxury beachfront accommodation',
@@ -15,9 +17,17 @@ const defaultHighlights = [
 
 const DestinationDetailsPage = async ({ params }) => {
     const { id } = await params;
+    const {token} =await auth.api.getToken({
+        headers: await headers()
+    })
+
+    console.log(token);
 
     const res = await fetch(`http://localhost:5000/destinations/${id}`, {
         cache: 'no-store',
+        headers: {
+            authorization: `Bearer ${token}`
+        }
     });
 
     if (!res.ok) {
