@@ -24,9 +24,17 @@ const BookingPage = async () => {
         headers: await headers(), // you need to pass the headers object.
     });
 
+    const { token } = await auth.api.getToken({
+        headers: await headers()
+    })
+
+    console.log(token);
+
     const user = session?.user;
 
-    const res = await fetch(`http://localhost:5000/bookings/${user?.id}`, { cache: 'no-store' });
+    const res = await fetch(`http://localhost:5000/bookings/${user?.id}`, { cache: 'no-store', headers: {
+        authorization: `Bearer ${token}`
+    } });
     const bookings = await res.json();
 
     return (
@@ -156,7 +164,7 @@ const BookingPage = async () => {
                                             </div>
 
                                             <div className="flex items-center gap-3">
-                                                <BookingDeleteDialogue  booking={booking}/>
+                                                <BookingDeleteDialogue booking={booking} />
                                                 <Link
                                                     href={`/destinations/${booking.destinationID}`}
                                                     className="flex items-center gap-2 rounded-full bg-gradient-to-r from-[#15A1BF] to-[#0B6E85] px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-cyan-300/50 transition hover:-translate-y-0.5 hover:shadow-cyan-400/70"

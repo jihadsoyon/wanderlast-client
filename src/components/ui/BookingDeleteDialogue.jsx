@@ -1,5 +1,6 @@
 "use client";
 
+import { authClient } from "@/app/lib/auth-client";
 import { AlertDialog, Button } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -10,11 +11,21 @@ const BookingDeleteDialogue = ({ booking }) => {
     const router = useRouter();
     const [loading, setLoading] = useState(false);
 
+
+
+
     const handleDeleteBooking = async () => {
+
+        const { data: tokendata } = await authClient.token()
+        console.log(tokendata);
+
         setLoading(true);
 
         const res = await fetch(`http://localhost:5000/bookings/${_id}`, {
             method: "DELETE",
+            headers: {
+                authorization: `Bearer ${tokendata?.token}`
+            }
         });
 
         setLoading(false);
