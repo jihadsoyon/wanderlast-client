@@ -17,12 +17,12 @@ const Navbar = () => {
     const {
         data: session,
     } = authClient.useSession()
-    console.log(session);
+    // console.log(session);
 
     const user = session?.user;
 
     const handleSignout = async () => {
-        await authClient.signOut();
+        await authClient.signOut();     
     }
 
     return (
@@ -44,7 +44,7 @@ const Navbar = () => {
                         </Link>
                     </li>
                     <li>
-                        <Link href={'/booking'} className={navLinkClass}>
+                        <Link href={'/bookings'} className={navLinkClass}>
                             My Bookings
                             <span className={navLinkUnderline} />
                         </Link>

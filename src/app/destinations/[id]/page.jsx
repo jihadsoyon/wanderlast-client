@@ -5,7 +5,6 @@ import { IoLocationOutline } from 'react-icons/io5';
 import BookingCard from '@/components/ui/BookingCard';
 import { EditModal } from '@/components/ui/EditModal';
 import { DeleteDialogue } from '@/components/ui/DeleteDialogue';
-import { ImBin } from 'react-icons/im';
 
 const defaultHighlights = [
     'Luxury beachfront accommodation',
@@ -147,7 +146,7 @@ const DestinationDetailsPage = async ({ params }) => {
 
                 {/* Right column: sticky booking */}
                 <aside className="lg:sticky lg:top-24 lg:self-start">
-                    <BookingCard price={price} destinationName={destinationName} />
+                    <BookingCard destination={destination} />
                 </aside>
             </section>
         </main>

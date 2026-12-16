@@ -1,19 +1,60 @@
 'use client';
 
+import { authClient } from '@/app/lib/auth-client';
+import { json } from 'better-auth';
 import { useState } from 'react';
 import { FaCheck, FaMinus, FaPlus } from 'react-icons/fa';
 import { GoArrowUpRight } from 'react-icons/go';
 
-const BookingCard = ({ price, destinationName }) => {
+const BookingCard = ({ destination }) => {
+    const { destinationName, price, imageUrl, duration, country, category } = destination
     const [guests, setGuests] = useState(1);
     const [date, setDate] = useState('');
     const [booked, setBooked] = useState(false);
 
     const total = Number(price) * guests;
+    const editedDate = new Date(date);
+    const {
+        data: session,
+    } = authClient.useSession()
+    // console.log(session);
 
-    const handleBook = () => {
+    const user = session?.user;
+    console.log(user);
+
+    const handleBook = async() => {
         if (!date) return;
         setBooked(true);
+
+        const bookingData = {
+           userID: user?.id,
+           userName: user?.name,
+           userImage: user?.image,
+           userEmail: user?.email,
+           depurtureDate: editedDate,
+           destinationID: destination._id,
+           destinationName,
+           price,
+           imageUrl,
+           duration,
+           country,
+           category
+        }
+
+
+        const res = await fetch('http://localhost:5000/bookings', {
+            method: 'POST',
+            headers: {
+                'content-type': 'application/json'
+            },
+            body: JSON.stringify(bookingData)
+        })
+
+        const data = await res.json();
+        console.log(data);
+
+
+
     };
 
     return (
