@@ -1,7 +1,6 @@
 'use client';
 
 import { authClient } from '@/app/lib/auth-client';
-import { json } from 'better-auth';
 import { useState } from 'react';
 import { FaCheck, FaMinus, FaPlus } from 'react-icons/fa';
 import { GoArrowUpRight } from 'react-icons/go';
